@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SnapScout AI Art Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#00687a",
+                "surface": "#f5fafc",
+                "on-surface": "#171d1e"
+              },
+              "borderRadius": { "DEFAULT": "1rem", "lg": "2rem" },
+              "spacing": { "gutter": "1.5rem", "xl": "4rem" }
+            },
+          },
+        }
+    </script>
+    <style>
+        .tonal-shift-glass { background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 100%); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#e0f2f7] min-h-screen font-sans text-on-surface selection:bg-cyan-100">
+
+<!-- Top Navigation Bar -->
+<header class="container mx-auto sticky top-4 z-50 flex items-center justify-between px-6 py-3 w-[95%] bg-white/70 backdrop-blur-xl rounded-full border border-white/40 shadow-2xl shadow-cyan-900/10 font-inter">
+    
+        <div class="flex items-center gap-3 font-inter">
+            <span class="text-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_1.9s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">n</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">a</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.1s_linear_infinite]">p</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.21s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.23s_linear_infinite]">c</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.25s_linear_infinite]">o</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.29s_linear_infinite]">u</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.3s_linear_infinite]">t</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">A</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">I</span>
+        </div>
+
+        <!-- Trending Prompt Badge (Properly Integrated) -->
+        <div class="hidden lg:flex items-center gap-2 px-4 py-2 bg-slate-100/50 border border-slate-200 rounded-full cursor-pointer hover:bg-white transition-all group relative" onclick="copyTrendingPrompt()">
+            <span class="material-symbols-outlined text-amber-500 text-lg animate-pulse">local_fire_department</span>
+            <div class="flex flex-col leading-none">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-tighter">Trending Prompt</span>
+                <div class="w-48 overflow-hidden">
+                    <marquee id="trendingMarquee" class="text-[11px] font-bold text-slate-700" scrollamount="3">
+                        "Hyper-realistic underwater city with bioluminescent whales" • "Retro-futuristic Sri Lankan village in 2077" • "Minimalist 3D isometric laboratory"
+                    </marquee>
+                </div>
+            </div>
+            <!-- Tooltip -->
+            <span class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-xl z-50">
+                Click to Copy Prompt
+            </span>
+        </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="flex items-center gap-4">
+        <a href="explore.html" class="inline-flex items-center justify-center p-2 hover:bg-cyan-50 rounded-full transition-all">
+            <span class="material-symbols-outlined text-cyan-600 font-bold">explore</span>
+        </a>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm hover:scale-105 transition-transform cursor-pointer">
+            <img alt="User profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh-1ZNfcmHy0z5nCUty2MaeH2-6Zi5l48eQPc43OlO7dKTQVYXmID6di76PvRgCGdwTwexZ6XiHBLAivbCP5lAf9Kq9srXvQgWih1lniRrs55tdlr-k8mhtvycbj9ogxIihleMVfVndJejqFhjpA-NJFhVQkr3ZyGtqQMckGODQDnVqKnzi6aHaHeLrlmGHI-OBUEw5qsODqdyTUuz-9m1p1pFM-XLyYKBs1hw-l8U3WJSLm6v5lwmoAdv9uhpFQ0HHbrkwAgKgEo" class="w-full h-full object-cover"/>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-12 mt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-3 sticky top-32 space-y-6">
+            <section class="tonal-shift-glass p-6 rounded-[35px] border border-white/40 shadow-2xl shadow-cyan-900/5">
+                <h2 class="font-bold text-on-surface mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cyan-500">grid_view</span>
+                    Categories
+                </h2>
+                <nav class="space-y-2">
+                    <a class="flex items-center gap-3 p-3 text-slate-600 hover:bg-white/80 rounded-2xl transition-all" href="explore.html">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        All Creations
+                    </a>
+                    <a class="flex items-center gap-3 p-3 text-slate-600 hover:bg-white/80 rounded-2xl transition-all" href="photography.html">
+                        <span class="material-symbols-outlined">photo_camera</span>
+                        Photography
+                    </a>
+                    <a class="flex items-center gap-3 p-3.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-2xl shadow-lg shadow-purple-500/20 transition-all font-bold" href="ai-art.html">
+                        <span class="material-symbols-outlined">palette</span>
+                        AI Art
+                    </a>
+                    <a class="group flex items-center gap-3 p-3.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-2xl shadow-lg shadow-cyan-500/30 transition-all hover:scale-[1.02]" href="world-explore.html">
+                        <span class="material-symbols-outlined">public</span>
+                        <span class="text-sm font-bold">World Explore</span>
+                    </a>
+                </nav>
+            </section>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="lg:col-span-9">
+            <div class="mb-10 px-4">
+                <h2 class="text-5xl font-black text-slate-800 tracking-tight">AI Art Studio</h2>
+                <p class="text-slate-500 font-medium mt-1">Trending digital creations generated by AI.</p>
+            </div>
+
+            <!-- AI Art Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+                <!-- Card 1 -->
+                <div class="tonal-shift-glass rounded-[40px] overflow-hidden border border-white/50 shadow-xl group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80" alt="Cyberpunk" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-[10px] font-black px-4 py-1.5 rounded-full border border-white/20 uppercase">DALL-E 3</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="bg-purple-50/50 p-6 rounded-[30px] border border-purple-100/50 mb-6">
+                            <p class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">Prompt</p>
+                            <p class="text-sm text-slate-700 italic font-medium">"A futuristic cyberpunk city with neon lights and digital waves."</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex -space-x-3">
+                                <div class="w-9 h-9 rounded-full border-2 border-white bg-slate-200"></div>
+                                <div class="w-9 h-9 rounded-full border-2 border-white bg-purple-500 flex items-center justify-center text-[9px] text-white font-black">+12</div>
+                            </div>
+                            <button class="px-8 py-3 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-wider hover:bg-purple-600 transition-all shadow-lg active:scale-95">Remix Art</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="tonal-shift-glass rounded-[40px] overflow-hidden border border-white/50 shadow-xl group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&q=80" alt="Nature" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md text-white text-[10px] font-black px-4 py-1.5 rounded-full border border-white/20 uppercase">Midjourney</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="bg-purple-50/50 p-6 rounded-[30px] border border-purple-100/50 mb-6">
+                            <p class="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-3">Prompt</p>
+                            <p class="text-sm text-slate-700 italic font-medium">"Ethereal landscape with floating mountains and glowing crystals."</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex -space-x-3">
+                                <div class="w-9 h-9 rounded-full border-2 border-white bg-slate-200"></div>
+                                <div class="w-9 h-9 rounded-full border-2 border-white bg-purple-500 flex items-center justify-center text-[9px] text-white font-black">+5</div>
+                            </div>
+                            <button class="px-8 py-3 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-wider hover:bg-purple-600 transition-all shadow-lg active:scale-95">Remix Art</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    function copyTrendingPrompt() {
+        const marquee = document.getElementById('trendingMarquee');
+        // දැනට පවතින මුල්ම prompt එක පමණක් ලබා ගැනීම
+        const fullText = marquee.innerText;
+        const firstPrompt = fullText.split(' • ')[0].replace(/"/g, '');
+        
+        navigator.clipboard.writeText(firstPrompt).then(() => {
+            // සාර්ථකව copy වූ පසු දෘශ්‍යමය පණිවුඩයක් ලබා දීම
+            const badge = document.querySelector('.lg\\:flex.items-center.gap-2');
+            const originalBg = badge.style.backgroundColor;
+            badge.style.backgroundColor = '#dcfce7'; // ලා කොළ පැහැය
+            
+            setTimeout(() => {
+                badge.style.backgroundColor = originalBg;
+            }, 500);
+
+            alert("Prompt Copied to Clipboard!\n\n" + firstPrompt);
+        }).catch(err => {
+            console.error('Could not copy text: ', err);
+        });
+    }
+</script>
+
+</body>
+</html>

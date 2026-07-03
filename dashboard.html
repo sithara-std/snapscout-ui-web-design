@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SnapScout AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- 1. ADDED: Azure Storage Blob SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@azure/storage-blob@12.17.0/dist/index.browser.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#4cd7f6",
+                        "on-secondary": "#ffffff",
+                        "primary": "#00687a",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-primary-fixed": "#001f26",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#acedff",
+                        "surface-tint": "#00687a",
+                        "surface": "#f5fafc",
+                        "secondary-container": "#645efb",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2b3133",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#3d494c",
+                        "secondary": "#4b41e1",
+                        "primary-container": "#06b6d4",
+                        "on-surface": "#171d1e",
+                        "outline": "#6d797d",
+                        "on-primary-container": "#00424f",
+                        "inverse-primary": "#4cd7f6",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-tertiary-container": "#5b3200",
+                        "surface-container-low": "#eff4f7",
+                        "tertiary-container": "#e89337",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#ecf2f4",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e3e9eb",
+                        "surface-variant": "#dee3e6",
+                        "on-background": "#171d1e",
+                        "surface-container-highest": "#dee3e6",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "surface-bright": "#f5fafc",
+                        "on-secondary-fixed": "#0f0069",
+                        "secondary-fixed": "#e2dfff",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed": "#2d1600",
+                        "background": "#f5fafc",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#e9eff1",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#bcc9cd",
+                        "surface-dim": "#d5dbdd",
+                        "tertiary": "#8c5000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "4rem",
+                        "md": "1.5rem",
+                        "gutter": "1.5rem",
+                        "xs": "0.5rem",
+                        "unit": "4px",
+                        "lg": "2.5rem",
+                        "container-max": "1280px",
+                        "sm": "1rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-stroke-1px { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+        .tonal-shift-glass { background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 100%); }
+        body {
+            background-color: #e0f2f7;
+            background-image: radial-gradient(at 0% 0%, #acedff 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, #645efb1a 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen">
+    <header class="container mx-auto sticky top-4 z-50 mt-5 flex items-center justify-between px-8 py-3 w-full bg-white/60 backdrop-blur-md rounded-full border-b border-white/60 shadow-xl shadow-indigo-500/5 font-inter tracking-tight">
+        <div class="flex items-center gap-3 font-inter">
+            <span class="text-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_1.9s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">n</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">a</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.1s_linear_infinite]">p</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.21s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.23s_linear_infinite]">c</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.25s_linear_infinite]">o</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.29s_linear_infinite]">u</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.3s_linear_infinite]">t</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">A</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">I</span>
+            
+            <nav class="hidden md:flex ml-10 items-center gap-6">
+                <a class="text-cyan-600 font-bold border-b-2 border-cyan-500 pb-1" href="dashboard.html">Home</a>
+                <a class="text-slate-500 hover:text-cyan-500 transition-colors" href="history.html">History</a>
+                <a class="text-slate-500 hover:text-cyan-500 transition-colors" href="explore.html">Explore</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-white/40 rounded-full transition-all duration-300 scale-95 active:scale-90 transition-transform">
+                <span class="material-symbols-outlined text-slate-600">search</span>
+            </button>
+            <div class="flex items-center gap-3 bg-white/40 backdrop-blur-sm px-4 py-1.5 rounded-full glass-stroke-1px">
+                <span class="text-label-sm font-label-sm text-on-surface">Sandun K.</span>
+                <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-white">
+                    <img alt="Sandun K. profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNrPtL4Vf5BbsP5NewLdY-24kuv9u49OxhMM-TYbL5JGgHEi1A-vjsKE5APvJgvp11EmDnVMJ-GeQI__ztvv-moMUYzhB2tfCW9tOoNln5Jna1dIP-uDe1Et9CyU4VlfMaN-EG9CRfOhxrIadW324peIjTeaMRV9xac2Rw25ZC2lsl1yxumh-6ldthGFvKvRgY85MnXseBA9usy3rGxWB3DxHpOcd3Si8gl80Lli6TsUPJLKa1uucdahcsy-XEVIdZuwj2gZ7FGnF5"/>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-lg py-md grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Left Sidebar -->
+        <aside class="lg:col-span-3 space-y-md">
+            <div class="bg-white/50 backdrop-blur-md rounded-3xl p-md border border-white/60 shadow-2xl shadow-cyan-900/5 tonal-shift-glass">
+                <div class="flex items-center justify-between mb-md">
+                    <h2 class="text-headline-md font-headline-md text-on-surface">Recent Activity</h2>
+                    <span class="material-symbols-outlined text-primary">history</span>
+                </div>
+                <div class="space-y-sm">
+                    <!-- Activity Item 1 -->
+                    <div class="flex items-center gap-3 p-3 rounded-2xl hover:bg-white/80 transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden glass-stroke-1px">
+                            <img alt="Seashore scan" class="w-full h-full object-cover" data-alt="A tranquil seashore scene with turquoise waves gently lapping onto a pristine white sand beach under a clear, bright sky. The lighting is sunny and vibrant, evoking a calm, tropical atmosphere. The image is framed as a small thumbnail, maintaining high clarity and bright cyan tones consistent with the AI dashboard's color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZSWsBwcdAGr2UwoQ2NKr0DIPe_QMdBC93VT1AS2h8_ELhee12I8eL4f3sBapXjLtoB8SXgcc-G5vNJMWt7MbawHGe5m0VSXTkZLsnoI3voe9zEqcgNODjC6DdLyDW8HJP1_y3UZ1QMEhHwp03R83Xeg7eiLMOc4ijMnEh76ZulaeDzSnYORwxP0n3GRPuyo_t2KF0yxw22-P-imhb4ZrQ3Yd-nuk78_BjtjBnd4cpaYcEuRbqt5ljsUYSxzW41IptjzzEQIxxL_rY"/>
+                        </div>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface">Seashore</p>
+                            <p class="text-xs text-slate-500">2 mins ago</p>
+                        </div>
+                    </div>
+                    <!-- Activity Item 2 -->
+                    <div class="flex items-center gap-3 p-3 rounded-2xl hover:bg-white/80 transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden glass-stroke-1px">
+                            <img alt="Cat scan" class="w-full h-full object-cover" data-alt="A close-up portrait of a fluffy domestic cat with striking green eyes, looking curiously towards the camera. The lighting is soft and diffuse, highlighting the texture of its fur against a clean, neutral background. This small thumbnail uses bright and airy tones to fit seamlessly into the modern glassmorphism UI layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3VemO3ZC9WE1C7gaTFg_IOWTjdlRMk43a7SNEMP3u-fx_Z4fFKAHctYhikIsoJKjVR8iwgnNIzw8v60HBmDIlGoPE6L1CPRuntOnLaDbPv1HkaQBUyxpzM3xYhEdmOTcYzma5WeFogS37hCOKdNVgxRIEzjjsjzSy9QkNh7BHaly8fYKh3nl20y75awRuG8iSzrsfZZjy61kd0nRjYjFVp3qVJ-gbecHI9dVIpewIOs0C1qpD4QGC_UU9i000kcW-XrMg3tBwCKdt"/>
+                        </div>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface">Cat</p>
+                            <p class="text-xs text-slate-500">1 hour ago</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="history.html" class="block">
+                    <button class="w-full mt-md py-3 rounded-2xl bg-white/40 text-primary border border-white/60 font-medium hover:bg-white/60 transition-all text-center">View All History</button>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Middle Column -->
+        <div class="lg:col-span-6 space-y-md">
+            <div class="mb-gutter">
+                <h1 class="text-display-xl font-display-xl text-on-surface mb-2">Get Started</h1>
+                <p class="text-body-lg font-body-lg text-slate-600">Scan, tag, and organize your images with advanced AI precision.</p>
+            </div>
+            
+            <!-- Upload Zone: Design kept same, onclick added -->
+            <div onclick="document.getElementById('fab-file-input').click()" class="relative group bg-white/50 backdrop-blur-md rounded-3xl p-md border-2 border-dashed border-cyan-500/30 flex flex-col items-center justify-center min-h-[300px] shadow-2xl shadow-cyan-900/5 transition-all hover:border-cyan-500 hover:bg-white/60 cursor-pointer">
+                <div class="absolute inset-0 rounded-3xl overflow-hidden opacity-10 group-hover:opacity-20 transition-opacity">
+                    <img alt="Upload preview background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZosBGRWPr7hMGMp5v5j1n79k0KNgNBjtS9eUbCBJFYnbUV89mXGFhMQbxU12QUXDJgb2Fuk73_JxVoisd0qWB7nX-e34hCg82fjiIUnAEJGxUzTMshrLENy8s3EdCNDByKunXmXoZ1hbrKmZccLJXQj-uZnHJft5bZJI0Px42XQXe5W4FIZaleBP1Xo_hPpMlqzHuILTEWvrrPu0fgh8Kf-c1Sm9h5rQPQWVrEaSlindYbRDC_v6vyUEp_WAuA-retI8PuRxaJOqI"/>
+                </div>
+                <div class="z-10 text-center">
+                    <div class="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center mb-4 mx-auto border border-cyan-500/20">
+                        <span class="material-symbols-outlined text-cyan-600 text-3xl">cloud_upload</span>
+                    </div>
+                    <h3 class="text-headline-md font-headline-md text-on-surface">Drag & Drop Your Image Here</h3>
+                    <p class="text-slate-500 mt-2">Supports JPG, PNG, WEBP (Max 10MB)</p>
+                    <button class="mt-6 px-8 py-3 bg-cyan-500 text-white rounded-full font-bold shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-transform">Browse Files</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="bg-white/50 backdrop-blur-md rounded-3xl p-lg border border-white/60 shadow-2xl shadow-cyan-900/5 space-y-md">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-headline-md font-headline-md text-on-surface">Analysis Result</h3>
+                    <span class="px-4 py-1 bg-cyan-500/10 text-cyan-600 rounded-full text-xs font-bold border border-cyan-500/20 uppercase tracking-wider">AI Generated</span>
+                </div>
+                <div class="rounded-2xl overflow-hidden glass-stroke-1px aspect-video">
+                    <!-- Preview Image placeholder -->
+                    <img id="ai-result-image" alt="AI Result Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdBXpaNuiOiP9YaGIsKmfk5Uik4s_QRs6TVrGuMbWhVvfM3__ulhD_qoZEGmBa37KVxuGe3XGuwkVT4PNVRluePwXjPWaAK9FU9ZdBAHgl38ZhB5MeXFRAebr0F7WkJVvmBKNP0jI_UXrYRNrS4Pw19Y8f1pwQ0hjIGM9uyYUjLngOk_hJCvcFf20dId8eoxo64blDMYeREQXn43aW2dk-rvMbtX75wH5zAwgZFr-PM1YTMVnXFEp-CPTynAb8XyVO88tBWA8aRl9f"/>
+                </div>
+                <div class="bg-white/30 backdrop-blur-sm rounded-2xl p-md border border-white/60">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+                        <span class="text-label-sm font-label-sm text-primary">Smart Description</span>
+                    </div>
+                    <p id="analysis-description" class="text-body-lg font-body-lg text-on-surface leading-relaxed">
+                        Select an image to start analysis.
+                    </p>
+                </div>
+                <!-- Tags Cloud -->
+                <div class="space-y-sm">
+                    <p class="text-label-sm font-label-sm text-slate-500 uppercase tracking-widest">Suggested Tags</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-primary-fixed-dim/20 text-on-primary-fixed-variant rounded-full text-sm border border-primary-fixed-dim/30">#Hiking</span>
+                        <span class="px-3 py-1 bg-primary-fixed-dim/20 text-on-primary-fixed-variant rounded-full text-sm border border-primary-fixed-dim/30">#Mountains</span>
+                        <span class="px-3 py-1 bg-primary-fixed-dim/20 text-on-primary-fixed-variant rounded-full text-sm border border-primary-fixed-dim/30">#Adventure</span>
+                        <span class="px-3 py-1 bg-primary-fixed-dim/20 text-on-primary-fixed-variant rounded-full text-sm border border-primary-fixed-dim/30">#Nature</span>
+                        <span class="px-3 py-1 bg-primary-fixed-dim/20 text-on-primary-fixed-variant rounded-full text-sm border border-primary-fixed-dim/30">#Sunset</span>
+                    </div>
+                </div>
+                <!-- Caption Variations & Actions -->
+                <div class="pt-4 border-t border-white/40 space-y-sm">
+                    <div class="bg-indigo-600/5 rounded-2xl p-4 border border-indigo-600/10">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-indigo-600 uppercase">Caption 1</span>
+                            <span class="material-symbols-outlined text-indigo-600 text-sm">content_copy</span>
+                        </div>
+                        <p class="text-body-md font-body-md text-on-surface">කඳුකරයේ සුන්දරත්වය අත්විඳින මිතුරන් පිරිසක්.</p>
+                    </div>
+                    <div class="flex gap-4 pt-2">
+                        <button class="flex-1 py-3 px-4 bg-white/40 border border-indigo-600 text-indigo-600 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-white/60 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">description</span>
+                                                    Download caption
+                                                </button>
+                        <button class="flex-1 py-3 px-4 bg-cyan-500 text-white rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:bg-cyan-600 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">download</span>
+                                                    Download image
+                                                </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="lg:col-span-3 space-y-md">
+            <div class="bg-white/50 backdrop-blur-md rounded-3xl p-md border border-white/60 shadow-2xl shadow-cyan-900/5 tonal-shift-glass">
+                <div class="flex items-center gap-3 mb-md">
+                    <span class="material-symbols-outlined text-tertiary">trending_up</span>
+                    <h2 class="text-headline-md font-headline-md text-on-surface">Popular Tags Today</h2>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-center justify-between p-3 rounded-2xl bg-white/30 hover:bg-white/60 transition-colors cursor-pointer">
+                        <span class="font-medium text-slate-700">#TravelPhotography</span>
+                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-600 rounded-lg">1.2k</span>
+                    </li>
+                    <li class="flex items-center justify-between p-3 rounded-2xl bg-white/30 hover:bg-white/60 transition-colors cursor-pointer">
+                        <span class="font-medium text-slate-700">#OceanVibes</span>
+                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-600 rounded-lg">850</span>
+                    </li>
+                    <li class="flex items-center justify-between p-3 rounded-2xl bg-white/30 hover:bg-white/60 transition-colors cursor-pointer">
+                        <span class="font-medium text-slate-700">#PetCare</span>
+                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-600 rounded-lg">620</span>
+                    </li>
+                    <li class="flex items-center justify-between p-3 rounded-2xl bg-white/30 hover:bg-white/60 transition-colors cursor-pointer">
+                        <span class="font-medium text-slate-700">#StreetFood</span>
+                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-600 rounded-lg">540</span>
+                    </li>
+                    <li class="flex items-center justify-between p-3 rounded-2xl bg-white/30 hover:bg-white/60 transition-colors cursor-pointer">
+                        <span class="font-medium text-slate-700">#Minimalism</span>
+                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-600 rounded-lg">310</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Stats Mini-Card -->
+            <div class="bg-primary-container text-white rounded-3xl p-md shadow-xl shadow-cyan-500/20 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 opacity-10"><span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">analytics</span></div>
+                <p class="text-sm opacity-80 mb-1">Total Scans Today</p>
+                <p class="text-3xl font-black mb-4">42 / 100</p>
+                <div class="w-full bg-white/20 h-2 rounded-full overflow-hidden"><div class="bg-white h-full w-[42%]"></div></div>
+                <p class="text-[10px] mt-2 opacity-70">Upgrade to Pro for unlimited scans</p>
+            </div>
+        </aside>
+    </main>
+
+    <button onclick="document.getElementById('fab-file-input').click()" class="fixed bottom-8 right-8 w-16 h-16 bg-cyan-500 text-white rounded-full shadow-2xl shadow-cyan-500/50 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50">
+        <span class="material-symbols-outlined text-3xl">add</span>
+    </button>
+    <input type="file" id="fab-file-input" class="hidden" accept="image/*">
+
+    <!-- 2. ADDED: Azure Connection Logic -->
+    <script>
+        // CONFIGURATION: Replace with your actual Azure Details
+        const accountName = "YOUR_STORAGE_ACCOUNT_NAME"; 
+        const sasToken = "YOUR_SAS_TOKEN_STARTING_WITH_?"; 
+        const containerName = "uploads"; 
+
+        const blobStorageUrl = `https://${accountName}.blob.core.windows.net`;
+
+        document.getElementById('fab-file-input').addEventListener('change', async (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Step A: Show Local Preview Immediately in existing UI
+            const previewImg = document.getElementById('ai-result-image');
+            const descriptionBox = document.getElementById('analysis-description');
+            
+            previewImg.src = URL.createObjectURL(file);
+            descriptionBox.innerText = "Uploading to Azure Cloud... Please wait.";
+
+            try {
+                // Step B: Connect to Azure using SAS Token
+                const { BlobServiceClient } = window.azblob;
+                const blobServiceClient = new BlobServiceClient(`${blobStorageUrl}?${sasToken}`);
+                const containerClient = blobServiceClient.getContainerClient(containerName);
+                
+                // Step C: Create Unique Blob Name
+                const blobName = `${new Date().getTime()}-${file.name}`;
+                const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+                // Step D: Upload
+                const uploadOptions = { blobHTTPHeaders: { blobContentType: file.type } };
+                await blockBlobClient.uploadBrowserData(file, uploadOptions);
+                
+                // Success Update
+                descriptionBox.innerHTML = `Successfully uploaded to Azure! <br><span class="text-cyan-600 font-bold">Blob URL:</span> ${blockBlobClient.url}`;
+                console.log("File available at:", blockBlobClient.url);
+
+            } catch (error) {
+                console.error("Upload failed:", error);
+                descriptionBox.innerHTML = `<span class="text-red-500 font-bold">Error:</span> Upload failed. Check SAS Token or CORS settings.`;
+            }
+        });
+
+        <!--login-->
+        async function getUserInfo() {
+            try {
+                // get login details of Azure Static Web Apps 
+                const response = await fetch('/.auth/me');
+                const payload = await response.json();
+                const { clientPrincipal } = payload;
+
+                if (clientPrincipal) {
+                    //if User login,update UI 
+                    const userDisplay = document.querySelector('.font-label-sm');
+                    const userImg = document.querySelector('img[alt*="profile"]');
+                    
+                    userDisplay.innerText = clientPrincipal.userDetails;
+                    //  Logout button එකක් 
+                } else {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                console.error('Error fetching user info:', error);
+            }
+        }
+
+        // check user details when load the page
+        document.addEventListener('DOMContentLoaded', getUserInfo);
+    </script>
+    <!-- Footer -->
+<footer class="w-full py-12 px-8 bg-slate-50 border-t border-slate-200">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 w-full max-w-7xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="font-bold text-slate-800 text-lg"></div>
+<div class="font-['Plus_Jakarta_SANS'] text-slate-600 text-sm">© 2026 SnapScout AI • Intelligence in Focus.</div>
+</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Terms</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Sustainability</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Careers</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body>
+</html>

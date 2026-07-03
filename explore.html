@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+    <head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#4cd7f6",
+                      "on-secondary": "#ffffff",
+                      "primary": "#00687a",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "on-primary-fixed": "#001f26",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#acedff",
+                      "surface-tint": "#00687a",
+                      "surface": "#f5fafc",
+                      "secondary-container": "#645efb",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2b3133",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#3d494c",
+                      "secondary": "#4b41e1",
+                      "primary-container": "#06b6d4",
+                      "on-surface": "#171d1e",
+                      "outline": "#6d797d",
+                      "on-primary-container": "#00424f",
+                      "inverse-primary": "#4cd7f6",
+                      "on-secondary-fixed-variant": "#3323cc",
+                      "on-tertiary-container": "#5b3200",
+                      "surface-container-low": "#eff4f7",
+                      "tertiary-container": "#e89337",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#ecf2f4",
+                      "secondary-fixed-dim": "#c3c0ff",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e3e9eb",
+                      "surface-variant": "#dee3e6",
+                      "on-background": "#171d1e",
+                      "surface-container-highest": "#dee3e6",
+                      "tertiary-fixed-dim": "#ffb873",
+                      "surface-bright": "#f5fafc",
+                      "on-secondary-fixed": "#0f0069",
+                      "secondary-fixed": "#e2dfff",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-fixed": "#2d1600",
+                      "background": "#f5fafc",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#e9eff1",
+                      "tertiary-fixed": "#ffdcbf",
+                      "outline-variant": "#bcc9cd",
+                      "surface-dim": "#d5dbdd",
+                      "tertiary": "#8c5000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "4rem",
+                      "md": "1.5rem",
+                      "gutter": "1.5rem",
+                      "xs": "0.5rem",
+                      "unit": "4px",
+                      "lg": "2.5rem",
+                      "container-max": "1280px",
+                      "sm": "1rem"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-stroke-1px {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        }
+        .tonal-shift-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 100%);
+        }
+        .press-down-effect:active {
+            transform: translateY(2px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-[#e0f2f7] min-h-screen font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="container mx-auto sticky top-4 z-50 mt-5 flex items-center justify-between px-8 py-3 w-full bg-white/60 backdrop-blur-md rounded-full border-b border-white/60 shadow-xl shadow-indigo-500/5 font-inter tracking-tight">
+<div class="flex items-center gap-3 font-inter">
+
+    <span class="text-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_1.9s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">n</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">a</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.1s_linear_infinite]">p</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.21s_linear_infinite]">S</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.23s_linear_infinite]">c</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.25s_linear_infinite]">o</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.29s_linear_infinite]">u</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.3s_linear_infinite]">t</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">A</span>
+            <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">I</span>
+
+<nav class="hidden md:flex ml-10 gap-6">
+<a class="text-slate-500 hover:text-cyan-500 transition-colors font-body-md" href="dashboard.html">Home</a>
+<a class="text-slate-500 hover:text-cyan-500 transition-colors font-body-md" href="history.html">History</a>
+<a class="text-cyan-600 font-bold border-b-2 border-cyan-500 pb-1 font-body-md" href="explore.html">Explore</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/40 rounded-full transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+</button>
+<div class="flex items-center gap-3 px-3 py-1.5 hover:bg-white/40 rounded-full transition-all duration-300 cursor-pointer">
+<span class="font-label-sm text-slate-700">Sandun K.</span>
+<div class="w-8 h-8 rounded-full bg-cyan-100 border border-white/60 overflow-hidden">
+    <img alt="Sandun K. profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNrPtL4Vf5BbsP5NewLdY-24kuv9u49OxhMM-TYbL5JGgHEi1A-vjsKE5APvJgvp11EmDnVMJ-GeQI__ztvv-moMUYzhB2tfCW9tOoNln5Jna1dIP-uDe1Et9CyU4VlfMaN-EG9CRfOhxrIadW324peIjTeaMRV9xac2Rw25ZC2lsl1yxumh-6ldthGFvKvRgY85MnXseBA9usy3rGxWB3DxHpOcd3Si8gl80Lli6TsUPJLKa1uucdahcsy-XEVIdZuwj2gZ7FGnF5"/>
+</div>
+
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-lg py-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Sidebar: Categories & Tags -->
+<aside class="lg:col-span-3 space-y-6">
+<!-- Categories -->
+<section class="tonal-shift-glass p-6 rounded-3xl shadow-2xl shadow-cyan-900/5">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-cyan-500">grid_view</span>
+                        Categories
+                    </h2>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 p-3 bg-cyan-500 text-white rounded-2xl shadow-lg shadow-cyan-500/30 font-medium transition-transform hover:translate-x-1" href="explore.html">
+<span class="material-symbols-outlined">auto_awesome</span>
+                            All Creations
+                        </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 hover:bg-white/80 rounded-2xl transition-transform hover:translate-x-1" href="photography.html">
+<span class="material-symbols-outlined">photo_camera</span>
+                            Photography
+                        </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 hover:bg-white/80 rounded-2xl transition-transform hover:translate-x-1" href="ai-art.html">
+<span class="material-symbols-outlined">palette</span>
+                            AI Art
+                        </a>
+<!-- Location Based Explore (New & Better Feature) -->
+            <a class="group flex items-center gap-3 p-3.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-2xl shadow-lg shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02]" href="world-explore.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">public</span>
+                <span class="text-sm font-bold">World Explore</span>
+            </a>
+</nav>
+</section>
+<!-- Popular Tags -->
+<section class="tonal-shift-glass p-6 rounded-3xl shadow-2xl shadow-cyan-900/5">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Popular Tags Today</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-cyan-100/50 text-cyan-700 rounded-full text-label-sm border border-cyan-200">#Nature</span>
+<span class="px-3 py-1 bg-indigo-100/50 text-indigo-700 rounded-full text-label-sm border border-indigo-200">#Hiking</span>
+<span class="px-3 py-1 bg-cyan-100/50 text-cyan-700 rounded-full text-label-sm border border-cyan-200">#Adventure</span>
+<span class="px-3 py-1 bg-slate-100/50 text-slate-700 rounded-full text-label-sm border border-slate-200">#Cityscape</span>
+<span class="px-3 py-1 bg-primary-container/10 text-primary rounded-full text-label-sm border border-primary/20">#AIGenerated</span>
+</div>
+</section>
+</aside>
+<!-- Middle Section: Feed -->
+<section class="lg:col-span-6 space-y-gutter">
+<!-- Search Bar -->
+<div class="tonal-shift-glass p-1 rounded-full shadow-lg shadow-indigo-500/5 flex items-center pr-6">
+<div class="bg-cyan-500 p-3 rounded-full text-white ml-1">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md px-4 placeholder:text-slate-400" placeholder="Search creations, tags or users..." type="text"/>
+<span class="material-symbols-outlined text-slate-400">tune</span>
+</div>
+<!-- Feed Post Card 1 -->
+<article class="tonal-shift-glass rounded-3xl overflow-hidden shadow-2xl shadow-cyan-900/5 flex flex-col">
+<header class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full" data-alt="A close-up portrait of a professional male user with a friendly expression. The image is captured with high-end photography equipment, featuring a soft bokeh background that blends cyan and white light. The overall mood is approachable, tech-forward, and crisp, perfectly fitting a luminous digital community aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ZdDx7HUhawPmvDz21GTY62Z-m_oggxEBD1_TgqH_VCgqUVwWG6cdFe6T3IDMc-EWKJRfHuyzrnSLSim6envv4u4uxt0ea9TfCK7hJJVSHmrmu9yCEKtRwNtDzF9H-RWWHEZPZ9TXKdqcF_CAmAZJfcUkTTNwiAfTxoNFNiX7ATq8HdHI98a1UC7OH_u_wBKcMcCLR9I6vGpa2SbItJfaEARhR6axHGgXTv1SdzZOhs6tG3_YRX1susQt4rmmiwAjqbn-pcay7rRK"/>
+<div>
+<h3 class="font-bold text-on-surface">Sandun K.</h3>
+<p class="text-label-sm text-slate-400">2 hours ago</p>
+</div>
+</div>
+<button class="p-2 text-slate-400 hover:text-cyan-500 transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</header>
+<div class="relative group">
+<img alt="Post Image" class="w-full aspect-video object-cover" data-alt="A breathtaking landscape of a serene mountain range at sunset, with peaks reflecting perfectly in a mirror-like lake. The lighting is warm and golden, with hues of orange, pink, and indigo painting the sky. The visual style is crystalline and high-definition, embodying the clarity and intelligence of AI-driven photography analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDf6RoEu3HaRXDgKDawC56gDSjdtsyDhqoxlpHwwIDVRgRMKj0_cAayYiPbhrmPcxjC4maWI40V1U37JscFoRhMwLWz_KBgP69dAyXzJGRVy4nlVL_ovrVAq9kdbwAGQFihPfiUIdhoYV3OsGJCcY3G4DHKIv5lslYbU5iGDCASytTV-MoLv1jIebralROfXqtiXLC9IbznBCsT97X5NaA4NTessAzA0mnIiwIwqnAuaFFgCQlhWqIAsvuPZurA5raijEuA5A3ZTtO"/>
+<div class="absolute top-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm border border-white/60">
+<span class="material-symbols-outlined text-cyan-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-sm font-bold text-cyan-600">AI Analyzed</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-body-md text-on-surface-variant mb-4">
+<span class="text-cyan-600 font-medium">AI Caption:</span> A breathtaking view of the mountain range reflecting in the calm lake during sunset. 
+                            <span class="text-indigo-600">#Nature #Serenity</span>
+</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/40">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-slate-500 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-medium">1.2k</span>
+</button>
+<button class="flex items-center gap-2 text-slate-500 hover:text-cyan-500 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-medium">45</span>
+</button>
+</div>
+<button class="flex items-center gap-2 text-slate-500 hover:text-indigo-500 transition-colors">
+<span class="material-symbols-outlined">share</span>
+<span class="font-medium">Share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Feed Post Card 2 -->
+<article class="tonal-shift-glass rounded-3xl overflow-hidden shadow-2xl shadow-cyan-900/5 flex flex-col">
+<header class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-400 to-indigo-500 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Vision_AI</h3>
+<p class="text-label-sm text-slate-400">5 hours ago</p>
+</div>
+</div>
+<button class="p-2 text-slate-400 hover:text-cyan-500 transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</header>
+<div class="relative">
+<img alt="Golden Gate Bridge" class="w-full aspect-video object-cover" data-alt="A cinematic low-angle shot of a majestic suspension bridge cutting through thick, ethereal morning fog. The structures are illuminated by a soft, diffused sunlight, creating a palette of silvers, soft blues, and muted oranges. The image feels airy and architectural, matching the clean and breathable UI design language of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd3LkqMgX7ecBJhFPf5mPzslBxPw3ocX7g26YLHAqqRArZOGZmOaDmqRGVXKDa6MkkSMP5OJcfOmk3EHgU8hQlwJG44X-WOaRFn5KD0F5blR3GPd42h_KIBB-G0uW-ZSEqQnekLs51mykva6BU6MP7w7SZagftdUbt_VDGVKv4cP-9_HT2msxlmJvtKsm6srwR58dlDvaUGfXd58-G8a2xtkNAqfYss6FA72mQkt_6QzzB81UjE9as9dtI67K6waDnYhwVlhMVJghL"/>
+<div class="absolute top-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm border border-white/60">
+<span class="material-symbols-outlined text-cyan-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-sm font-bold text-cyan-600">AI Analyzed</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-body-md text-on-surface-variant mb-4">
+<span class="text-cyan-600 font-medium">AI Caption:</span> Morning fog gracefully descending over the urban architecture. Precision mapping active. 
+                            <span class="text-indigo-600">#Cityscape #Engineering</span>
+</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/40">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-slate-500 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-medium">892</span>
+</button>
+<button class="flex items-center gap-2 text-slate-500 hover:text-cyan-500 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-medium">12</span>
+</button>
+</div>
+<button class="flex items-center gap-2 text-slate-500 hover:text-indigo-500 transition-colors">
+<span class="material-symbols-outlined">share</span>
+<span class="font-medium">Share</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Right Sidebar: Trending Creators -->
+<aside class="lg:col-span-3">
+    <!-- Compact & Professional Box -->
+    <section class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden max-w-sm mx-auto">
+        
+        <!-- Header: Reduced Padding for a tighter look -->
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/30">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center justify-between">
+                Trending Creators
+                <span class="flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-cyan-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+            </h2>
+        </div>
+
+        <!-- Creators List: Optimized Spacing -->
+        <ul class="divide-y divide-slate-50">
+            <!-- Creator Item -->
+            <li class="px-5 py-3 flex items-center justify-between hover:bg-slate-50/80 transition-all duration-200 group">
+                <div class="flex items-center gap-3">
+                    <div class="relative flex-shrink-0">
+                        <img alt="Tech Wizard" class="w-10 h-10 rounded-full object-cover border border-slate-100 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR5WKWVe6mwvhW_ql-_tL32rPB8GR-roBKhTOxfv3bEPDQK7BNCZxtCtyf7ta4iHaO2HrWzDOR7XkIUFPyVIBxLQ37zRoJR9-XJd38XcC5kXhZA0UIGSM1fbqIDSdoW2rGQIA5t3CFUbkBGbvJeDZG3Sbul6gEWCAJvFMMPPa5EJ0wr8ukwmG6309-DoMMbt2Z2oqVghqU5oxMpk2bqXvypj7aqeVFLpfuVdkEObJRLAVWxLzL58emDrhaprLsUy6qBgLb75ZR1UiF"/>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800 text-sm truncate leading-snug group-hover:text-cyan-600 transition-colors">tech_wizard</p>
+                        <p class="text-[11px] text-slate-400 truncate">@creative_tech</p>
+                    </div>
+                </div>
+                <button class="flex-shrink-0 text-[11px] font-bold text-cyan-600 bg-cyan-50 px-3 py-1.5 rounded-md hover:bg-cyan-600 hover:text-white transition-all">
+                    Follow
+                </button>
+            </li>
+
+            <!-- Repeat for other creators with same structure -->
+            <li class="px-5 py-3 flex items-center justify-between hover:bg-slate-50/80 transition-all duration-200 group">
+                <div class="flex items-center gap-3">
+                    <img alt="Vision AI" class="w-10 h-10 rounded-full object-cover border border-slate-100 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCZUcRjvtN1waKkDm4Orxoz-gVbj5VsPG1KzF79qVvkxj-EP3sscED_02zIRglxrBTDLN8IDuwXECt_WNQ0-z5BP_5W92O4QznHpkl3RaBh7F4AdvELdPBoxKdrhvSm6QAB4xT0T-2eVdsdm0cfcFYEtm3ki0olx0aZ4JKmuAmqZFJmVPKz8yg3oTRNyWaSJICH2-cFn0bryvHskGMNHdbWpgUvoc55GOjmno5s0A_g6O3kHF1TC0m2eA2XMqWiqGdctLb3N67MHII"/>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800 text-sm truncate leading-snug group-hover:text-cyan-600 transition-colors">vision_ai</p>
+                        <p class="text-[11px] text-slate-400 truncate">@future_optics</p>
+                    </div>
+                </div>
+                <button class="flex-shrink-0 text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-md hover:bg-slate-800 hover:text-white transition-all">
+                    Follow
+                </button>
+            </li>
+        </ul>
+
+        <!-- Compact Footer -->
+        <a href="#" class="block w-full py-3 text-center text-[11px] font-bold text-slate-400 hover:text-cyan-600 hover:bg-slate-50 transition-all border-t border-slate-50">
+            VIEW ALL
+        </a>
+    </section>
+</aside>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-cyan-500 text-white rounded-full shadow-2xl shadow-cyan-500/50 flex items-center justify-center hover:scale-110 active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add_a_photo</span>
+</button>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-slate-50 border-t border-slate-200">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 w-full max-w-7xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="font-bold text-slate-800 text-lg">Explore</div>
+<div class="font-['Plus_Jakarta_SANS'] text-slate-600 text-sm">© 2026 SnapScout AI • Intelligence in Focus.</div>
+</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Terms</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Sustainability</a>
+<a class="font-['Plus_Jakarta_SANS'] text-sm text-slate-500 hover:text-cyan-500 hover:translate-x-1 transition-all duration-200" href="#">Careers</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body>
+</html>

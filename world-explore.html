@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>World Explore - Discover the Unseen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary-fixed-dim": "#4cd7f6",
+                "surface-container-lowest": "#ffffff",
+                "inverse-surface": "#2b3133",
+                "secondary-fixed-dim": "#c0c1ff",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#004e5c",
+                "on-secondary-container": "#fffbff",
+                "tertiary-fixed-dim": "#adc6ff",
+                "tertiary-container": "#78a5ff",
+                "surface-variant": "#dee3e6",
+                "on-primary-fixed": "#001f26",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "on-tertiary-container": "#00397f",
+                "surface-container-highest": "#dee3e6",
+                "surface-container": "#e9eff1",
+                "primary": "#00687a",
+                "on-primary-container": "#00424f",
+                "primary-fixed": "#acedff",
+                "surface-container-high": "#e3e9eb",
+                "secondary-container": "#6063ee",
+                "on-surface": "#171d1e",
+                "surface-dim": "#d5dbdd",
+                "on-tertiary-fixed": "#001a42",
+                "surface": "#f5fafc",
+                "surface-bright": "#f5fafc",
+                "on-primary": "#ffffff",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#07006c",
+                "on-background": "#171d1e",
+                "inverse-primary": "#4cd7f6",
+                "outline-variant": "#bcc9cd",
+                "outline": "#6d797d",
+                "background": "#f5fafc",
+                "primary-container": "#06b6d4",
+                "tertiary": "#005ac2",
+                "secondary-fixed": "#e1e0ff",
+                "surface-container-low": "#eff4f7",
+                "on-secondary-fixed-variant": "#2f2ebe",
+                "tertiary-fixed": "#d8e2ff",
+                "on-tertiary-fixed-variant": "#004395",
+                "secondary": "#4648d4",
+                "surface-tint": "#00687a",
+                "inverse-on-surface": "#ecf2f4",
+                "on-surface-variant": "#3d494c",
+                "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "md": "16px",
+                "sm": "8px",
+                "grid-gutter": "20px",
+                "lg": "24px",
+                "unit": "4px",
+                "xs": "4px",
+                "grid-margin": "24px",
+                "xl": "40px"
+            },
+            "fontFamily": {
+                "title-sm": ["Plus Jakarta Sans"],
+                "label-caps": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "title-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f5fafc;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .signature-shadow {
+            box-shadow: 0 20px 40px -15px rgba(0, 104, 122, 0.08);
+        }
+        .card-hover:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 104, 122, 0.12);
+            transform: translateY(-4px) scale(1.01);
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #4648d4 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+
+    <!-- Top Navigation Bar -->
+<header class="container mx-auto sticky top-4 z-50 mt-5 flex items-center justify-between px-8 py-3 w-full bg-white/60 backdrop-blur-md rounded-full border-b border-white/60 shadow-xl shadow-indigo-500/5 font-inter tracking-tight">
+    <div class="flex items-center gap-3 font-inter">
+
+        <span class="text-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_1.9s_linear_infinite]">S</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">n</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2s_linear_infinite]">a</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.1s_linear_infinite]">p</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.21s_linear_infinite]">S</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.23s_linear_infinite]">c</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.25s_linear_infinite]">o</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.29s_linear_infinite]">u</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.3s_linear_infinite]">t</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">A</span>
+                <span class="text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-indigo-600 animate-[ping_2.31s_linear_infinite]">I</span>
+<div class="hidden md:flex items-center bg-white/20 rounded-full px-4 py-2 border border-white/30 backdrop-blur-sm">
+<span class="material-symbols-outlined text-slate-500 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-slate-400" placeholder="Search Country.." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-slate-500 hover:opacity-80 transition-opacity duration-300">notifications</button>
+<a href="explore.html" class="inline-flex items-center justify-center">
+    <span class="material-symbols-outlined text-cyan-600 dark:text-cyan-300 font-bold border-b-2 border-cyan-500 transition-opacity duration-300 hover:opacity-70">
+        explore
+    </span>
+</a>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="User profile avatar" data-alt="A professional studio headshot of a creative professional with warm lighting. The aesthetic is modern and high-key, featuring soft shadows and a shallow depth of field. The person has a friendly expression, set against a clean, minimalist off-white background that complements a futuristic glassmorphism UI theme. The overall mood is sophisticated and intelligent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh-1ZNfcmHy0z5nCUty2MaeH2-6Zi5l48eQPc43OlO7dKTQVYXmID6di76PvRgCGdwTwexZ6XiHBLAivbCP5lAf9Kq9srXvQgWih1lniRrs55tdlr-k8mhtvycbj9ogxIihleMVfVndJejqFhjpA-NJFhVQkr3ZyGtqQMckGODQDnVqKnzi6aHaHeLrlmGHI-OBUEw5qsODqdyTUuz-9m1p1pFM-XLyYKBs1hw-l8U3WJSLm6v5lwmoAdv9uhpFQ0HHbrkwAgKgEo"/>
+</div>
+</div>
+</header>
+
+<main class="pt-32 pb-xl px-8 max-w-7xl mx-auto">
+<!-- Hero / Header Section -->
+<header class="mb-xl text-center md:text-left max-w-4xl">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed/30 text-primary mb-lg">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+<span class="font-label-caps text-label-caps uppercase">Discover the Unseen</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-md">
+                Unveiling the World's <span class="text-primary">Hidden Gems</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                Explore beautiful places around the world and their AI-analyzed photos.
+            </p>
+</header>
+<!-- Main Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Card 1: Sri Lanka -->
+<div class="group relative bg-white rounded-xl overflow-hidden signature-shadow card-hover transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, sun-drenched landscape of the Sri Lankan central highlands featuring lush green tea plantations rolling over misty mountains. The lighting is warm golden hour, casting soft long shadows across the terraced fields. The UI aesthetic is premium and airy, with vibrant emerald greens and deep cyan sky tones, creating a tranquil and adventurous mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIS0SkEeY64x-5kgImu-o19sR19iz9PPnM5a5ASZEhtsY44igOyb9X0115gTtugdmId0KRWWus-LnId76KQbgHsrvsIaKCwIHeDLXPzNq7i4kV1dxwY2p63e2aO1ArPRQpWbH2nQQAvhaNrUD7vNoBQE2Oq-RgG5VPiA56mSPfWwDyoBF88D13uiyLsSu-zQ-ReKibF8sBL8Lduo39b3tFGPj0CI5x4U0W6wf4mVD5TRhmhU6pfisLCW8HOP8AvxVkJ-qhfDt4cUY"/>
+<div class="absolute top-md right-md">
+<span class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            850+ Photos
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<h3 class="font-headline-md text-title-sm text-slate-800 mb-sm">Sri Lanka</h3>
+<p class="font-body-md text-slate-600 mb-lg">
+                        A unique collection of mountains, beaches and ancient heritage.
+                    </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest hover:gap-4 transition-all group/link" href="#">
+                        Explore Now
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2: London -->
+<div class="group relative bg-white rounded-xl overflow-hidden signature-shadow card-hover transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated evening view of London's skyline including the Shard and Tower Bridge reflected in the Thames river. The atmosphere is crisp and modern with a deep indigo night sky and vibrant cyan and gold city lights. The image conveys a high-end urban elegance, perfectly matching a clean glassmorphism UI design with high-fidelity detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkOIRuFgRF8jOZenSjcBss_ONp76Tdy08YDAEenNDvmvp8Hj-H0aHDKhU91trhIcCZ_7ZAV8OZqc7J9EZj8TVqgJZs9KrSM4QvNUtog3Gy_CpbdCeLLPImo_6JvkttKkrQRVlYPcQTI6vnycJprvF9g1NMSbBZquWeW-fAuvuJc1Vmz9grGmCfI1k3kBD4y-ECZMsTrM7ppszPQLAgWSHJspyvT2_KGiiccKFOoDc60C3BMbQrp96b3QCzJF_z1BUoRGw61dUKyRA"/>
+<div class="absolute top-md right-md">
+<span class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            1.2k+ Photos
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<h3 class="font-headline-md text-title-sm text-slate-800 mb-sm">London, UK</h3>
+<p class="font-body-md text-slate-600 mb-lg">
+                        Designs that incorporate the historic and modern urban beauty of London.
+                    </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest hover:gap-4 transition-all group/link" href="#">
+                        Explore Now
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3: USA -->
+<div class="group relative bg-white rounded-xl overflow-hidden signature-shadow card-hover transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A wide, sweeping view of the Brooklyn Bridge with the Manhattan skyline in the background during a clear, bright morning. The lighting is high-key and optimistic, emphasizing a vibrant cyan sky and neutral slate architecture. The scene captures the essence of modern discovery and grand scale, consistent with a premium travel magazine visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUj0FpyK36M0gorulAn5R9db2YjQGo9qMq0lyLwl4k65CEuw72CXbXuNmeyIWrnGDtcYkDpks5BRzb9LjTv7ZqFX7XiwiPkpZTLoXdkomzmeKVLsgU3LwvE69sYIgS6D2TDkx6Inc_zIu7do7PUbrybyRIU6wLhRD0JSfz0jNSSjOkr3qOQDkjL36emF0Qa-fmcw-MKMMqRHpSRLUeDyYpFCtf8E9Sr3w-vHSJzhSi2_nEmZt3LKDlnb7wfQmICBv-q0ov6-Z3sD0"/>
+<div class="absolute top-md right-md">
+<span class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            940+ Photos
+                        </span>
+</div>
+</div>
+<div class="p-lg">
+<h3 class="font-headline-md text-title-sm text-slate-800 mb-sm">USA</h3>
+<p class="font-body-md text-slate-600 mb-lg">
+                        Natural and urban wonders of various states in America.
+                    </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest hover:gap-4 transition-all group/link" href="#">
+                        Explore Now
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Featured Section (Bento Grid Style) -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-4 gap-md h-auto md:h-[400px]">
+<div class="md:col-span-2 bg-slate-900 rounded-xl overflow-hidden relative group cursor-pointer signature-shadow">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000" data-alt="A breathtaking panoramic view of Yosemite Valley at dusk with purple and indigo hues in the sky. The iconic granite cliffs are softly lit by the last remnants of daylight. This majestic nature shot features deep shadows and vibrant cool tones, embodying the brand's adventurous and meticulously clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1goh4auHeil7GENtrBhlhOLjbqKuyQ00GaMUwRGmYKZvDK6BKz0nIZDYERTNnd114uuvvcFBG7Gf95aVIYxl9yhfwKSz--IJqMXLpMvvuOeJxeQihAjln2ZG9QU4fS-xjxNTwJ_1yieJw251SpWJ8nRZL42LGxIXDhSez2Qt_zW89GM8xMpJ8LoXI5Xr9Blrq2l_m5aU0CREGb8OojyVbGoPsyOgec_xQWL1uLgUMesmniSjv7Z_9cu7zoH5_mNvYThMF11WzfVE"/>
+<div class="absolute inset-0 p-lg flex flex-col justify-end">
+<span class="font-label-caps text-cyan-400 mb-sm uppercase">Curated Guide</span>
+<h4 class="text-white font-headline-md text-2xl">Mountain Escapes</h4>
+</div>
+</div>
+<div class="bg-cyan-500 rounded-xl p-lg flex flex-col justify-between signature-shadow text-white">
+<span class="material-symbols-outlined text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="font-title-sm mb-xs">AI Enhancement</h4>
+<p class="text-sm opacity-90">Every photo is analyzed and enhanced using our proprietary vision AI.</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-lg flex flex-col justify-between signature-shadow border border-slate-100">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img data-alt="A professional studio headshot of a woman with a confident expression, soft natural lighting, and a clean minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVV6PUdn2iykniRo_INPQxTgqHc47kOaqZ7paYDF86kR1viP_Y2uhHVdJWljR_4tze2_2pPIDEAfY9JX5cLgVyIU_LZ4KtJcbQSFqAxw0dijFlF28m4Cbvsr5dka7N7B_WvOxnwG3LcG1JmW4LvC0Avg0AKR1BVHl8fgCeXpT_dyT6suNvtNFB3M2xBdSKFCoZIRozWP8dGWtwgxMV_yq4gIKVVQ-u940I7bxUGJyY9PwUhD1QOZRTRz6mnTox7f2BZLu2UW05xqI"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img data-alt="A clean, professional portrait of a man in his early 30s with a warm smile, set against a bright, out-of-focus modern office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4tRjqOUecwKDOwRuaxE4zD_tLz2_LDeigZQl8vQB9pEiqj4USusTxfFA2TUviCBprGrv11ayOdHeANk-qJKFKSBRrSJ3r3DDe7NanvWFQ7MSlew7Es9dEEc9_krQ3u3RTNvWYh4rbw2YYAt8P5dt6cV2GDEhM0LMX5_gCw4eqerf7kHNS9-sGgEbl4BIaZVrc96Juko-U_BYN1hVL7SWvlASkeEUwcs_QEs6HoJeI3cCe6zhORkkBVdVl00O3513pJeOcUmD9h00"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                        +4k
+                    </div>
+</div>
+<div>
+<h4 class="font-title-sm text-slate-800 mb-xs">Explorer Community</h4>
+<p class="text-sm text-slate-500">Join thousands of travelers sharing their unseen journeys.</p>
+</div>
+</div>
+</div>
+</main>
+
+</body>
+</html>
